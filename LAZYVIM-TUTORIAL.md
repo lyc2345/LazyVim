@@ -17,18 +17,19 @@
 | 4 | 一批 `z` 開頭的自訂鍵蓋掉內建指令 | `shortcutmap.vim`: `zb`、`zc`、`za`、`zi`、`zr`、`zs`、`zh`、`zl`、`zd...` | 內建 `zb`（捲動）、`zc/za/zo`（摺疊）失效；`zz` 因為有 `zz)` 等更長的映射，會多等一個 timeout 才執行 |
 | 5 | `<leader>q`、`<leader>x`、`<leader>sn`、`<leader>n` 是「前綴被佔用」 | `keymap.vim`: `map <Leader>q :e ~/buffer<CR>`、`map <Leader>x :e ~/buffer.md<CR>`、`map <Leader>sn ]s`；`keymaps.lua`: `<leader>n+`、`<leader>n-` | session 鍵（`<leader>qq/qs…`）、Trouble（`<leader>xx…`）、noice（`<leader>sn*`）、`<leader>n`（通知歷史）都要等 `timeoutlen`，等太久會誤開 `~/buffer` |
 | 6 | `nnoremap <CR> :nohl<CR>` | `shortcutmap.vim` | 全域覆蓋 normal mode 的 Enter。quickfix 視窗（`:copen`）的 Enter 跳轉可能失效；picker / Trouble 有 buffer-local 映射，不受影響 |
-| 7 | `<C-\>` 同時被 tmux-navigator（Previous pane）與 toggleterm（open_mapping）設定 | `editor.lua` vs `toggleterm.lua` | toggleterm 尚未載入時是「跳到上一個 tmux pane」，載入後才變成開關 terminal（先前 session 的結論） |
-| 7b | `<leader>gt`（tig）本身是動作，又是 `<leader>gta` 的前綴 | `toggleterm.lua` | 按 `<leader>gt` 要等 timeout 才執行 |
-| 8 | `<leader>y` / `ze`（`ysiw`）、`<leader><leader>f/s/l/w`（easymotion）在 nvim 內無對應 | `shortcutmap.vim` | LazyVim 的 surround 是 `gsa`，跳轉是 flash 的 `s`。這些是 Vim 時代遺留，可能沒作用 |
+| 7 | ~~`<C-\>` 同時被 tmux-navigator 與 toggleterm 設定~~ 已解決：留給 tmux-navigator，toggleterm 的 `open_mapping` 已移除 | `editor.lua` / `toggleterm.lua` | 開終端機請用 `<leader>tf` / `<leader>th` / `<leader>tv` |
+| 7b | ~~`<leader>gt` 是 `<leader>gta` 的前綴~~ 已解決：「所有分支」改成 `<leader>ga` | `toggleterm.lua` | `<leader>gt` 不再需要等待 |
+| 8 | ~~`<leader>y` / `ze`（`ysiw`）、`<leader><leader>f/s/l/w`（easymotion）在 nvim 內無對應~~ 已處理：`ze`/`<leader>y` 在 nvim 對應 `gsaiw`，easymotion 只留給 Vim | `shortcutmap.vim` | LazyVim 的 surround 是 `gsa`，跳轉是 flash 的 `s`。這些是 Vim 時代遺留，可能沒作用 |
 | 9 | `<C-w>h` / `<C-w>l` 被改成換 buffer，`<C-w>w` 變成關視窗 | `keymaps.lua` | 與所有 Vim 教學不同。看教學時視窗操作請用 `<C-h/j/k/l>` 或 `<leader>w*` |
 
 > 另外：`<leader>1`、`<leader>2`（上/下一個 buffer）、`<leader>ba`、`<leader>bg` 等也被 keymap.vim 佔用（`<leader>1/2` = 上/下一個 buffer）。
 
 ### 已確認方向與待決定（來自先前的 session `2eb53c27…`）
 - **已決定**：`<leader><space>`、`<leader>ss`、`<leader>sa` 三個鍵留給 LazyVim。做法是在 `~/.vim/keymap.vim` 用 `if !has('nvim')` 包起來，只給 vim 用。
-- **待決定**：(1) surround：mini.surround 改成 `ys/ds/cs`，還是在 Neovim 用 `gsa`；(2) `z` 開頭的自訂鍵（`za zc zi zv zr` 蓋掉摺疊）維持或讓出；(3) `<leader>q`、`<leader>x`、`<leader>sn` 是否也不在 Neovim 載入；(4) `<C-\>` 留給 toggleterm 還是 tmux，`<leader>gta` 是否改名。
+- **已決定**：surround 在 Neovim 維持 `gsa/gsd/gsr`（改成 `ys/ds/cs` 會讓 flash 的 operator 跳轉失效）；`z` 開頭的自訂鍵維持現狀；`<C-\>` 留給 tmux-navigator（toggleterm 已拿掉 `open_mapping`，用 `<leader>tf` 等開終端機）；暫存檔從 `<leader>q/x` 改成 `<leader>bs`（`~/buffer`）、`<leader>bm`（`~/buffer.md`），Vim 與 Neovim 都載入；`qqqq/wwww/zqq` 已移除。
+- **已決定**：tig 所有分支改成 `<leader>ga`；目前沒有待決定項目。
 - 該 session 還指出：`nnoremap <Leader>y ysiw` 在 vim 裡本來就是壞的（`noremap` 不展開外掛 map，要用 `nmap`）。
-- 我這次讀到的 `keymap.vim` 仍是未包 `if !has('nvim')` 的版本，表示上述修改尚未套用。
+- **已套用（未在 nvim 實測）**：`<leader><space>` 映射與 `whitespace.vim` 已刪除；拼字區塊（`<leader>ssp/sn/sp/sa/ss`）和 easymotion 已用 `if !has('nvim')` 包起來。因此第 0 節表中的 1、2 項與 `<leader>sn` 的衝突應已解除，請用下面的 `:verbose nmap` 確認。Neovim 要切換拼字檢查請用 LazyVim 的 `<leader>us`。
 
 ### 驗證（在 nvim 裡執行）
 ```vim
@@ -136,7 +137,7 @@ Picker（Telescope）內：`<C-n>/<C-p>` 上下、`<CR>` 開、`<C-v>` 垂直開
 LazyVim 加強的：
 - `s` + 兩個字元：flash 跳到畫面任意處（取代滿屏 `fx;;;`）
 - `S`：用 Treesitter 選語法節點
-- `gsa"`（visual 或 `gsaiw"`）加引號、`gsd"` 刪、`gsr"'` 替換 — mini-surround
+- `gsaiw"` 加引號、`gsd"` 刪、`gsr"'` 替換 — mini.surround。`ze` 與 `<leader>y` 在 Neovim 會對應到 `gsaiw`，在 Vim 是 `ysiw`
 - `gcc` 註解本行、`gc` + motion 註解一段（`gcap`）
 - `<A-j>` / `<A-k>` 上下移動整行（macOS 的 Option 鍵需終端機設為 Meta，否則無效）
 - `<C-s>` 存檔
