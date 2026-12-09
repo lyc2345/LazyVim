@@ -19,7 +19,7 @@ return {
       { "<leader>tg", "<cmd>ToggleLazyGit<cr>", desc = "Lazygit" },
       { "<leader>tG", "<cmd>ToggleTig<cr>", desc = "Tig (cwd)" },
       { "<leader>gt", "<cmd>ToggleTigRoot<cr>", desc = "Tig (current branch)" },
-      { "<leader>gta", "<cmd>ToggleTigAll<cr>", desc = "Tig (all branches)" },
+      { "<leader>ga", "<cmd>ToggleTigAll<cr>", desc = "Tig (all branches)" },
       { "<leader>gT", "<cmd>ToggleTig<cr>", desc = "Tig (cwd)" },
       { "<leader>tn", "<cmd>ToggleNodeTerm<cr>", desc = "Node terminal" },
       { "<leader>tp", "<cmd>TogglePythonTerm<cr>", desc = "Python terminal" },

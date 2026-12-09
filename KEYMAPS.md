@@ -218,7 +218,7 @@ picker 結果上的常用鍵：`<CR>` 跳過去、`<C-v>` 垂直開、`<C-x>` �
 - `<leader>gg`: lazygit，使用 git root
 - `<leader>gG`: lazygit，使用目前 cwd
 - `<leader>gt`: tig，目前 branch，使用 git root
-- `<leader>gta`: tig --all，所有 branches，使用 git root
+- `<leader>ga`: tig --all，所有 branches，使用 git root
 - `<leader>gT`: tig，使用目前 cwd
 - `<leader>gs`: git status
 - `<leader>gc`: git commits
