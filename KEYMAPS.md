@@ -99,6 +99,7 @@ picker 結果上的常用鍵：`<CR>` 跳過去、`<C-v>` 垂直開、`<C-x>` �
 - `<leader>bp`: pin / unpin buffer
 - `<leader>bP`: 關閉所有未 pin 的 buffers
 - `<leader>bj`: 選擇 buffer
+- `<leader>bs` / `<leader>bm`: 開暫存檔 `~/buffer` / `~/buffer.md`（custom，Vim 與 Neovim 都有）
 - `<S-h>` / `<S-l>`: 上一個 / 下一個 buffer
 - `<C-w>h` / `<C-w>l`: 上一個 / 下一個 buffer (custom，原本是 window 操作)
 - `[b` / `]b`: 上一個 / 下一個 buffer
@@ -118,6 +119,12 @@ picker 結果上的常用鍵：`<CR>` 跳過去、`<C-v>` 垂直開、`<C-x>` �
 - `<C-S-h>` / `<C-S-j>` / `<C-S-k>` / `<C-S-l>`: 移動視窗位置
 - `<C-Left>` / `<C-Right>` / `<C-Up>` / `<C-Down>`: 調整視窗大小
 
+## Explorer
+
+- `<leader>e`: 開關 Snacks explorer（root dir）
+- `<leader>E`: 開關 Snacks explorer（cwd）
+- explorer 內的操作見 [SNACKS-EXPLORER.md](SNACKS-EXPLORER.md)
+
 ## Terminal
 
 - `<leader>tf`: 浮動 terminal
@@ -128,7 +135,8 @@ picker 結果上的常用鍵：`<CR>` 跳過去、`<C-v>` 垂直開、`<C-x>` �
 - `<leader>tn`: node terminal
 - `<leader>tp`: python terminal
 - `<C-\>`: 跳到上一個 tmux pane（vim-tmux-navigator；toggleterm 不再綁這個鍵，請用 `<leader>tf` 等）
-- terminal 裡按 `<Esc>` 或 `jk`: 回到 normal mode
+- 水平 / 垂直 terminal 裡按 `<Esc>` 或 `jk`: 回到 normal mode
+- 浮動 terminal（`<leader>tf`、lazygit、tig）沒有綁這兩個鍵，要回 normal mode 用 `<C-\><C-n>`
 
 ## AI
 
@@ -227,6 +235,7 @@ picker 結果上的常用鍵：`<CR>` 跳過去、`<C-v>` 垂直開、`<C-x>` �
 
 ## Toggles
 
+- `<leader>uP`: toggle plugin update checks (custom)
 - `<leader>uf`: toggle auto format
 - `<leader>uF`: toggle auto format for current buffer
 - `<leader>uw`: toggle wrap
