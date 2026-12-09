@@ -1,11 +1,14 @@
 # Snacks Explorer
 
 這份小抄整理 `Snacks Explorer` 最常用的操作。
+鍵位依 LazyVim 鎖定版本附的 Snacks 原始碼確認；實際安裝的版本若更新過，以 explorer 內按 `?` 顯示的說明為準。
 
 ## Open
 
+- `<leader>e`: 開關 explorer（root dir）
+- `<leader>E`: 開關 explorer（cwd）
 - `:lua Snacks.explorer()`
-- `:lua Snacks.explorer.reveal()`
+- `:lua Snacks.explorer.reveal()`: 在 explorer 裡定位目前檔案
 
 ## Navigation
 
@@ -35,8 +38,11 @@
 
 ## Search / Tools
 
-- `<C-f>`: 在當前項目資料夾內 grep
-- `<C-t>`: 在當前項目資料夾開 terminal
+- `<leader>/`: 在目前項目資料夾內 grep
+- `<C-t>`: 在目前項目資料夾開 terminal
+- `<C-c>`: 把 tab 的工作目錄切到目前項目資料夾
+- `P`: 開關預覽
+- `<C-f>`: 預覽視窗往下捲動（不是 grep）
 
 ## Git / Diagnostics
 
@@ -47,15 +53,11 @@
 
 ## Toggles
 
-- `f`: toggle follow
-- `h`: toggle hidden
-- `i`: toggle ignored
+- `H`: toggle hidden（顯示 `.env` 這類隱藏檔）
+- `I`: toggle ignored（顯示被 `.gitignore` 忽略的檔案）
+- `<A-f>`: toggle follow（自動跟隨目前檔案）
 
-## Notes
-
-- `follow`: 自動跟隨目前檔案或游標上下文
-- `hidden`: 顯示像 `.env` 這種隱藏檔
-- `ignored`: 顯示原本被 ignore 的檔案
+目前設定（`lua/plugins/editor.lua`）預設就顯示 hidden 和 ignored 檔案，`H` / `I` 是用來暫時關掉。
 
 ## Useful Lua
 
