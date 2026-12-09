@@ -127,7 +127,7 @@ picker 結果上的常用鍵：`<CR>` 跳過去、`<C-v>` 垂直開、`<C-x>` �
 - `<leader>tG`: tig，目前 cwd
 - `<leader>tn`: node terminal
 - `<leader>tp`: python terminal
-- `<C-\>`: 開關 toggleterm
+- `<C-\>`: 跳到上一個 tmux pane（vim-tmux-navigator；toggleterm 不再綁這個鍵，請用 `<leader>tf` 等）
 - terminal 裡按 `<Esc>` 或 `jk`: 回到 normal mode
 
 ## AI

@@ -25,7 +25,7 @@ return {
       { "<leader>tp", "<cmd>TogglePythonTerm<cr>", desc = "Python terminal" },
     },
     opts = {
-      open_mapping = [[<c-\>]],
+      -- open_mapping is intentionally unset: <C-\> belongs to vim-tmux-navigator (previous pane).
       hide_numbers = true,
       shade_terminals = true,
       start_in_insert = true,
